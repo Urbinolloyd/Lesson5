@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 5: Mastering Presentation Skills - Instructor Guide</title>
+    <title>Week 5: Mastering Presentation Skills</title>
     <style>
         * {
             margin: 0;
@@ -16,295 +16,390 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #333;
             overflow: hidden;
+            height: 100vh;
         }
 
         .slide-container {
-            width: 100vw;
+            width: 100%;
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px;
+            position: relative;
         }
 
         .slide {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             padding: 60px;
+            width: 90%;
             max-width: 1200px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
+            height: 85vh;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             display: none;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
             animation: fadeIn 0.5s ease-in;
         }
 
         .slide.active {
-            display: block;
+            display: flex;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         h1 {
-            color: #667eea;
             font-size: 3em;
+            color: #667eea;
             margin-bottom: 20px;
             text-align: center;
         }
 
         h2 {
+            font-size: 2.3em;
             color: #764ba2;
-            font-size: 2.2em;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 10px;
+            margin-bottom: 25px;
+            border-left: 6px solid #667eea;
+            padding-left: 20px;
         }
 
         h3 {
-            color: #667eea;
             font-size: 1.6em;
-            margin: 25px 0 15px 0;
+            color: #667eea;
+            margin: 20px 0 15px 0;
         }
 
-        h4 {
-            color: #764ba2;
-            font-size: 1.3em;
-            margin: 20px 0 10px 0;
+        .subtitle {
+            font-size: 1.4em;
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
         }
 
-        p, li {
-            font-size: 1.1em;
-            line-height: 1.8;
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .structure-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .structure-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .structure-box h3 {
+            color: white;
+            font-size: 1.4em;
             margin-bottom: 15px;
         }
 
-        ul, ol {
-            margin-left: 30px;
+        .structure-box p {
+            font-size: 1em;
+            line-height: 1.6;
         }
 
-        .instructor-note {
-            background: #fff3cd;
-            border-left: 5px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-
-        .instructor-note strong {
-            color: #856404;
+        .structure-box hr {
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.3);
         }
 
         .activity-box {
-            background: #e3f2fd;
-            border-left: 5px solid #2196f3;
-            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
             margin: 20px 0;
-            border-radius: 5px;
         }
 
-        .vocab-box {
-            background: #f3e5f5;
-            border: 2px solid #9c27b0;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
+        .activity-box h3 {
+            color: white;
+            margin-top: 0;
         }
 
-        .audio-controls {
-            background: #e8f5e9;
-            border: 2px solid #4caf50;
-            padding: 20px;
+        .video-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
             margin: 20px 0;
-            border-radius: 10px;
-            text-align: center;
         }
 
-        .audio-controls audio {
-            width: 100%;
-            margin-top: 15px;
+        .video-box h3 {
+            color: white;
+            margin-top: 0;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
         th, td {
-            border: 1px solid #ddd;
             padding: 12px;
             text-align: left;
+            border-bottom: 1px solid #e0e0e0;
         }
 
         th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .signpost-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .signpost-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .signpost-card:hover {
             background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .signpost-card strong {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            color: #764ba2;
+        }
+
+        .signpost-card:hover strong {
             color: white;
         }
 
-        tr:nth-child(even) {
-            background: #f9f9f9;
+        .question-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
         }
 
-        .navigation {
+        .question-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .answer-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 10px 0 10px 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        .show-answer-btn {
+            background: #ffc107;
+            color: #856404;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: #ffca28;
+        }
+
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box::before {
+            content: '💡 ';
+            font-size: 1.5em;
+        }
+
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .flow-step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .flow-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 0 auto 10px;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .exercise-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .exercise-list ol, .exercise-list ul {
+            margin-left: 25px;
+            line-height: 2;
+        }
+
+        .controls {
             position: fixed;
             bottom: 30px;
-            right: 30px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             gap: 15px;
             z-index: 1000;
         }
 
-        .nav-btn {
-            background: #667eea;
+        .control-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 15px 30px;
             border-radius: 50px;
             cursor: pointer;
             font-size: 1.1em;
             font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
         }
 
-        .nav-btn:hover {
-            background: #764ba2;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
         }
 
-        .nav-btn:disabled {
-            background: #ccc;
+        .control-btn:disabled {
+            opacity: 0.5;
             cursor: not-allowed;
-            transform: none;
         }
 
         .slide-counter {
             position: fixed;
             top: 30px;
             right: 30px;
-            background: rgba(255,255,255,0.9);
+            background: white;
             padding: 10px 20px;
-            border-radius: 25px;
+            border-radius: 50px;
             font-weight: bold;
             color: #667eea;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
         }
 
-        .key-point {
-            background: #ffebee;
-            border-left: 5px solid #f44336;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-        }
-
-        .timing {
-            background: #e0f2f1;
-            color: #00695c;
-            padding: 8px 15px;
-            border-radius: 20px;
-            display: inline-block;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        code {
-            background: #f5f5f5;
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            color: white;
             padding: 2px 8px;
             border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            color: #d32f2f;
         }
 
-        .phrase-bank {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
+        .audio-player {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
             margin: 20px 0;
-        }
-
-        .phrase-item {
-            background: #f5f5f5;
-            padding: 12px;
-            border-radius: 8px;
             border: 2px solid #667eea;
         }
 
-        /* COLLAPSIBLE ANSWER STYLES */
-        .answer-toggle {
-            background: #4caf50;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1em;
-            font-weight: bold;
-            margin: 15px 0;
-            transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            display: inline-flex;
+        .audio-player audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .audio-info {
+            display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .answer-toggle:hover {
-            background: #45a049;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-        }
-
-        .answer-toggle.revealed {
-            background: #f44336;
-        }
-
-        .answer-toggle.revealed:hover {
-            background: #da190b;
-        }
-
-        .answer-toggle::before {
-            content: '👁️';
-            font-size: 1.2em;
-        }
-
-        .answer-toggle.revealed::before {
-            content: '🔒';
-        }
-
-        .answer-content {
-            display: none;
-            margin-top: 15px;
-            animation: slideDown 0.3s ease-in;
-        }
-
-        .answer-content.show {
-            display: block;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .answer-label {
-            display: inline-block;
-            background: #4caf50;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 5px;
-            font-weight: bold;
             margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .audio-info::before {
+            content: '🎧';
+            font-size: 1.5em;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .structure-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .signpost-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -317,423 +412,728 @@
         <!-- Slide 1: Title -->
         <div class="slide active">
             <h1>Week 5: Mastering Presentation Skills</h1>
-            <h2 style="text-align: center; border: none;">B2 Level - Scientific English</h2>
+            <p class="subtitle">Your Guide to Effective Scientific Communication</p>
             <div style="text-align: center; margin-top: 50px;">
-                <p style="font-size: 1.5em; color: #764ba2;">Instructor Presentation Guide</p>
-                <p style="margin-top: 30px; font-size: 1.2em;">Focus: Structure, Signposting, Delivery & Visuals</p>
-            </div>
-            <div class="instructor-note" style="margin-top: 50px;">
-                <strong>Welcome!</strong> This presentation follows the Text Booklet structure. Use arrow keys or navigation buttons to advance. Click "Show Answer" buttons to reveal answers when ready.
+                <p style="font-size: 1.5em; line-height: 2;">
+                    📊 Learn to structure compelling presentations<br>
+                    🎤 Master delivery techniques<br>
+                    📈 Create effective visuals<br>
+                    🎯 Prepare for your final oral exam
+                </p>
             </div>
         </div>
 
-        <!-- Slide 2: Session Overview -->
+        <!-- Slide 2: Session 1 Overview -->
         <div class="slide">
-            <h2>Week 5 Overview</h2>
-            <h3>Learning Objectives</h3>
-            <ul>
-                <li>Understand and apply presentation structure (Introduction, Body, Conclusion)</li>
-                <li>Master signposting language for smooth transitions</li>
-                <li>Practice active listening skills with authentic materials</li>
-                <li>Develop effective delivery techniques</li>
-                <li>Learn vocabulary for describing visuals and data</li>
-            </ul>
+            <h2>Session 1: Structuring and Signposting</h2>
+            <p style="font-size: 1.3em; margin-bottom: 30px;">A clear structure is the foundation of a great presentation.</p>
+            
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-circle">1</div>
+                    <strong style="font-size: 1.2em;">Introduction</strong>
+                    <p>Hook & Outline</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-circle">2</div>
+                    <strong style="font-size: 1.2em;">Body</strong>
+                    <p>Main Points</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-circle">3</div>
+                    <strong style="font-size: 1.2em;">Conclusion</strong>
+                    <p>Summary</p>
+                </div>
+            </div>
 
-            <h3 style="margin-top: 40px;">Session Structure</h3>
-            <ol>
-                <li><strong>Session 1:</strong> Structuring and Signposting (Activities 1-3)</li>
-                <li><strong>Session 2:</strong> Delivery and Visuals (Activities 4-5)</li>
-                <li><strong>Session 3:</strong> Further Practice & Self-Assessment</li>
-            </ol>
-
-            <div class="instructor-note">
-                <strong>Instructor Note:</strong> Each session is approximately 90 minutes. Adjust timing based on class size and student level.
+            <div class="tip-box">
+                <strong>Remember:</strong> Your audience should never feel lost. Guide them through your presentation like a tour guide leads tourists through a museum.
             </div>
         </div>
 
-        <!-- Slide 3: Presentation Structure Intro -->
+        <!-- Slide 3: The Classic Structure -->
         <div class="slide">
             <h2>The Classic Structure</h2>
-            <h3>Think of it as Three Blocks</h3>
+            <div class="structure-grid">
+                <div class="structure-box">
+                    <h3>🎯 Introduction</h3>
+                    <p><strong>Goal:</strong> Grab attention, introduce topic, outline expectations</p>
+                    <hr>
+                    <p><strong>Elements:</strong></p>
+                    <p>• Hook<br>• Main message<br>• Outline</p>
+                </div>
 
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
-                <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center;">
-                    <h4>1. Introduction</h4>
-                    <p><strong>Goal:</strong> Grab attention, introduce topic, outline structure</p>
-                    <p style="margin-top: 15px; font-size: 0.95em;">Hook + Main message + Outline</p>
+                <div class="structure-box">
+                    <h3>📚 Body</h3>
+                    <p><strong>Goal:</strong> Present key points in logical order</p>
+                    <hr>
+                    <p><strong>Elements:</strong></p>
+                    <p>• Main ideas<br>• Supporting details<br>• Examples & data<br>• Signposting</p>
                 </div>
-                <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; text-align: center;">
-                    <h4>2. Body</h4>
-                    <p><strong>Goal:</strong> Present key points with evidence</p>
-                    <p style="margin-top: 15px; font-size: 0.95em;">Main ideas + Details + Signposting</p>
-                </div>
-                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; text-align: center;">
-                    <h4>3. Conclusion</h4>
-                    <p><strong>Goal:</strong> Summarize and provide takeaway</p>
-                    <p style="margin-top: 15px; font-size: 0.95em;">Summary + Restatement + Call to action</p>
-                </div>
-            </div>
 
-            <div class="instructor-note">
-                <strong>Teaching Tip:</strong> Draw this structure on the board. Use a pyramid or building block visual to reinforce the concept.
+                <div class="structure-box">
+                    <h3>🎬 Conclusion</h3>
+                    <p><strong>Goal:</strong> Summarize, provide final thought</p>
+                    <hr>
+                    <p><strong>Elements:</strong></p>
+                    <p>• Summary<br>• Main message<br>• Memorable closing</p>
+                </div>
             </div>
         </div>
 
-        <!-- Slide 4: Activity 1 Part A Intro -->
+        <!-- Slide 4: Activity 1 Part A -->
         <div class="slide">
-            <h2>Activity 1: Combined Listening Practice</h2>
-            <h3>Part A: A Design Presentation</h3>
-            <span class="timing">⏱️ Time: 25-30 minutes</span>
-
+            <h2>Activity 1, Part A: Design Presentation</h2>
+            
             <div class="activity-box">
-                <h4>Learning Focus</h4>
-                <ul>
-                    <li>Business presentation style and structure</li>
-                    <li>Signposting phrases in product presentations</li>
-                    <li>Vocabulary for project management and design</li>
-                </ul>
+                <h3>🎧 Listening Practice</h3>
+                <p>Listen to a business product presentation to understand structure and signposting.</p>
             </div>
 
-            <h4>Step 1: Pre-Listening Vocabulary (10 mins)</h4>
-            <p>Students work in pairs to match vocabulary with definitions</p>
-
-            <div class="vocab-box">
-                <strong>Key Vocabulary:</strong>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
-                    <div>1. to unveil<br>2. appealing<br>3. a phase<br>4. target market</div>
-                    <div>5. a Gantt chart<br>6. to launch<br>7. an imitation<br>8. a gadget</div>
+            <div class="audio-player">
+                <div class="audio-info">
+                    <strong>Audio File:</strong> LE_listening_B2_A_design_presentation.mp3
                 </div>
-            </div>
-
-            <button class="answer-toggle" onclick="toggleAnswer('vocab-answers')">Show Answers</button>
-            <div id="vocab-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ ANSWERS</span><br>
-                    1-c, 2-a, 3-f, 4-h, 5-g, 6-e, 7-d, 8-b
-                </div>
-            </div>
-
-            <div class="instructor-note">
-                <strong>Check answers as a class before playing audio.</strong>
-            </div>
-        </div>
-
-        <!-- Slide 5: Activity 1 Part A Audio -->
-        <div class="slide">
-            <h2>Part A: Listening Tasks</h2>
-
-            <div class="audio-controls">
-                <h4>🎧 Design Presentation Audio</h4>
-                <p>Play the audio file: <code>LE_listening_B2_A_design_presentation.mp3</code></p>
                 <audio controls>
                     <source src="LE_listening_B2_A_design_presentation.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
+                    Your browser does not support the audio element. Please ensure the audio file is in the same folder as this presentation.
                 </audio>
             </div>
 
-            <h4>Task 1: True or False? (First Listen)</h4>
-            <div class="instructor-note">
-                <strong>Instructions:</strong> Play audio once → Students note T/F → Play again if needed → Check in pairs → Whole class check
-            </div>
-
-            <button class="answer-toggle" onclick="toggleAnswer('tf-answers')">Show Answers</button>
-            <div id="tf-answers" class="answer-content">
-                <table>
-                    <tr>
-                        <th style="width: 70%;">Statement</th>
-                        <th>Answer</th>
-                    </tr>
-                    <tr>
-                        <td>1. They have redesigned an old product</td>
-                        <td>✅ True</td>
-                    </tr>
-                    <tr>
-                        <td>2. Product is aimed at men and women aged 18–40</td>
-                        <td>❌ False (men only)</td>
-                    </tr>
-                    <tr>
-                        <td>3. New design means you don't need two hands</td>
-                        <td>✅ True</td>
-                    </tr>
-                    <tr>
-                        <td>4. Only one size now, another in few months</td>
-                        <td>❌ False (both ready)</td>
-                    </tr>
-                    <tr>
-                        <td>5. Will make Gantt chart next month</td>
-                        <td>❌ False (already made)</td>
-                    </tr>
-                    <tr>
-                        <td>6. Finished with time for questions</td>
-                        <td>✅ True</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-        <!-- Slide 6: Activity 1 Part A Task 2 -->
-        <div class="slide">
-            <h2>Part A: Task 2 - Presentation Language</h2>
-            <span class="timing">⏱️ Time: 10 minutes</span>
-
-            <h4>Students match phrases to presentation functions</h4>
-
-            <div class="phrase-bank">
-                <div class="phrase-item">✓ As you know...</div>
-                <div class="phrase-item">✓ As you can see...</div>
-                <div class="phrase-item">✓ I'd like to talk you through...</div>
-                <div class="phrase-item">✓ Firstly... / Next...</div>
-                <div class="phrase-item">✓ I'd now like to tell you about...</div>
-                <div class="phrase-item">✓ Finally, I'm going to...</div>
-                <div class="phrase-item">✓ In summary...</div>
-                <div class="phrase-item">✓ Do you have any questions?</div>
-            </div>
-
-            <button class="answer-toggle" onclick="toggleAnswer('pres-lang-answers')">Show Answers</button>
-            <div id="pres-lang-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ ANSWER KEY</span><br>
-                    1. Refer to audience's knowledge: <em>As you know...</em><br>
-                    2. Refer to images: <em>As you can see... / You'll notice that...</em><br>
-                    3. Tell structure: <em>I'd like to talk you through the following points</em><br>
-                    4. Signal words: <em>Firstly... / Next...</em><br>
-                    5. Moving on: <em>I'd now like to tell you about...</em><br>
-                    6. Near the end: <em>Finally, I'm going to talk to you about...</em><br>
-                    7. Summary: <em>In summary...</em><br>
-                    8. Open discussion: <em>Do you have any questions?</em>
+            <h3>Vocabulary Matching</h3>
+            <div class="question-box">
+                <h4>Match the vocabulary with definitions (1-8 with a-h)</h4>
+                <p><strong>Vocabulary:</strong> to unveil, appealing, a phase, target market, a Gantt chart, to launch, an imitation, a gadget</p>
+                <p><strong>Definitions:</strong> interesting/attractive, small useful tool, show for first time, looks like something else, bring to market, stage in process, table of project stages, consumer group aimed at</p>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p><strong>Suggested answers:</strong><br>
+                    1-c, 2-a, 3-f, 4-h, 5-g, 6-e, 7-d, 8-b</p>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 7: Activity 1 Part B Intro -->
+        <!-- Slide 5: Task 1 True/False -->
         <div class="slide">
-            <h2>Part B: A Lecture About an Experiment</h2>
-            <h3>The Pitch Drop Experiment</h3>
-            <span class="timing">⏱️ Time: 30 minutes</span>
+            <h2>Task 1: True or False?</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Listen and decide if these statements are true or false:</p>
+            
+            <div class="exercise-list">
+                <ol>
+                    <li>They have redesigned an old product.</li>
+                    <li>The product is aimed at men and women aged 18–40.</li>
+                    <li>The new design means you don't need two hands to use it.</li>
+                    <li>There's only one size now. Another one will follow in a few months.</li>
+                    <li>They will make a Gantt chart for the project next month.</li>
+                    <li>He finished the presentation with enough time to take some questions.</li>
+                </ol>
+            </div>
 
+            <div class="question-box">
+                <h4>After listening, discuss with your partner what you heard.</h4>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Discussion Hints</button>
+                <div class="answer-box">
+                    <p>Focus on: product features mentioned, target audience details, timeline information, and presentation structure</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Task 2 Presentation Language -->
+        <div class="slide">
+            <h2>Task 2: Presentation Language Practice</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Match phrases with tips for giving presentations:</p>
+            
+            <div class="question-box">
+                <h4>Phrases: "As you know...", "As you can see...", "I'd like to talk you through...", "Firstly.../Next...", "I'd now like to tell you about...", "Finally, I'm going to...", "In summary...", "Do you have any questions?"</h4>
+                <p><strong>Tips to match:</strong> Refer to audience knowledge, Refer to images, Tell structure, Use signal words, Move on, Near the end, Summarize, Open discussion</p>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p><strong>Suggested matches:</strong><br>
+                    1. As you know... (audience knowledge)<br>
+                    2. As you can see... (images)<br>
+                    3. I'd like to talk you through... (structure)<br>
+                    4. Firstly.../Next... (signal words)<br>
+                    5. I'd now like to tell you about... (moving on)<br>
+                    6. Finally, I'm going to... (near the end)<br>
+                    7. In summary... (summarize)<br>
+                    8. Do you have any questions? (open discussion)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Signposting Language -->
+        <div class="slide">
+            <h2>Key Signposting Phrases</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Use these phrases to guide your audience:</p>
+            
+            <div class="signpost-grid">
+                <div class="signpost-card">
+                    <strong>Refer to audience knowledge</strong>
+                    <p>"As you know..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Refer to visuals</strong>
+                    <p>"As you can see..." / "You'll notice that..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Tell structure</strong>
+                    <p>"I'd like to talk you through the following points..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Use signal words</strong>
+                    <p>"Firstly..." / "Next..." / "Finally..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Moving on</strong>
+                    <p>"I'd now like to tell you about..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Near the end</strong>
+                    <p>"Finally, I'm going to talk to you about..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Summarize</strong>
+                    <p>"In summary..." / "To summarize..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Open discussion</strong>
+                    <p>"Do you have any questions?"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Activity 1 Part B -->
+        <div class="slide">
+            <h2>Activity 1, Part B: Lecture About an Experiment</h2>
+            
             <div class="activity-box">
-                <h4>Learning Focus</h4>
-                <ul>
-                    <li>Academic lecture style and structure</li>
-                    <li>Scientific vocabulary and word formation</li>
-                    <li>Note-taking from extended listening</li>
-                </ul>
+                <h3>🎧 The Pitch Drop Experiment</h3>
+                <p>Listen to a lecture about the world's longest-running laboratory experiment!</p>
             </div>
 
-            <h4>Preparation: Word Formation (10 mins)</h4>
-            <p>Students complete the text with correct word forms</p>
-
-            <button class="answer-toggle" onclick="toggleAnswer('word-form-answers')">Show Answers</button>
-            <div id="word-form-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ ANSWERS</span><br>
-                    1. given<br>
-                    2. originally<br>
-                    3. construction<br>
-                    4. building<br>
-                    5. stickiness<br>
-                    6. elasticity<br>
-                    7. thickest<br>
-                    8. interruption
+            <div class="audio-player">
+                <div class="audio-info">
+                    <strong>Audio File:</strong> LE_listening_B2_A_lecture_about_an_experiment.mp3
                 </div>
-            </div>
-
-            <div class="instructor-note">
-                <strong>Context:</strong> The pitch drop experiment is the world's longest-running laboratory experiment, started in 1927.
-            </div>
-        </div>
-
-        <!-- Slide 8: Activity 1 Part B Audio -->
-        <div class="slide">
-            <h2>Part B: Listening Tasks</h2>
-
-            <div class="audio-controls">
-                <h4>🎧 Lecture About an Experiment</h4>
-                <p>Play the audio file: <code>LE_listening_B2_A_lecture_about_an_experiment.mp3</code></p>
                 <audio controls>
                     <source src="LE_listening_B2_A_lecture_about_an_experiment.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
+                    Your browser does not support the audio element. Please ensure the audio file is in the same folder as this presentation.
                 </audio>
             </div>
 
-            <h4>Task 3: Multiple Choice (First Listen)</h4>
-
-            <button class="answer-toggle" onclick="toggleAnswer('mc-answers')">Show Answers</button>
-            <div id="mc-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ ANSWERS</span><br>
-                    1. <strong>b</strong> (oldest experiment still running today)<br>
-                    2. <strong>c</strong> (show common substances have extraordinary properties)<br>
-                    3. <strong>a</strong> (looks solid but is actually liquid)<br>
-                    4. <strong>a</strong> (eight years after experiment began)<br>
-                    5. <strong>c</strong> (NOT true: he took over in 1961, not 1927)<br>
-                    6. <strong>a</strong> (electricity failure meant not filmed)
-                </div>
-            </div>
-
-            <div class="instructor-note">
-                <strong>Teaching Tip:</strong> After checking answers, discuss: What signposting phrases did they hear? How does this lecture differ from the business presentation?
-            </div>
-        </div>
-
-        <!-- Slide 9: Activity 1 Part B Gap Fill -->
-        <div class="slide">
-            <h2>Part B: Task 4 - Gap Fill</h2>
-            <span class="timing">⏱️ Time: 5 minutes</span>
-
-            <h4>Students complete with 1-3 words from the lecture</h4>
-
-            <button class="answer-toggle" onclick="toggleAnswer('gap-fill-answers')">Show Answers</button>
-            <div id="gap-fill-answers" class="answer-content">
-                <table>
-                    <tr>
-                        <th style="width: 70%;">Sentence</th>
-                        <th>Answer</th>
-                    </tr>
-                    <tr>
-                        <td>1. When pitch is at room temperature, you can break it _____</td>
-                        <td>with a hammer / easily</td>
-                    </tr>
-                    <tr>
-                        <td>2. Professor Parnell turned it _____ and cut off the top</td>
-                        <td>upside down</td>
-                    </tr>
-                    <tr>
-                        <td>3. In total, only _____ have fallen from the funnel</td>
-                        <td>nine drops / 9 drops</td>
-                    </tr>
-                    <tr>
-                        <td>4. The next pitch drop is expected to fall in _____</td>
-                        <td>the 2020s</td>
-                    </tr>
-                    <tr>
-                        <td>5. In 1988, missed seeing the pitch drop by _____</td>
-                        <td>five minutes / 5 minutes</td>
-                    </tr>
-                    <tr>
-                        <td>6. News about a slow experiment can spread _____</td>
-                        <td>quickly / fast / so quickly</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-        <!-- Slide 10: Supplementary Exercise 1 -->
-        <div class="slide">
-            <h2>Supplementary Exercise 1</h2>
-            <h3>Signposting Time and Sequence</h3>
-            <span class="timing">⏱️ Time: 10 minutes</span>
-
-            <h4>Exercise: at the end / in the end / finally / lastly</h4>
-
-            <div class="instructor-note">
-                <strong>Teaching Point:</strong> These phrases are often confused by B2 learners.<br>
-                • <strong>at the end</strong> = physical location or conclusion of something specific<br>
-                • <strong>in the end</strong> = eventually, after a long time<br>
-                • <strong>finally/lastly</strong> = the last point in a sequence
-            </div>
-
-            <button class="answer-toggle" onclick="toggleAnswer('supp1-answers')">Show Answers</button>
-            <div id="supp1-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ ANSWERS</span><br>
-                    1. <strong>at the end</strong> (physical location)<br>
-                    2. <strong>At the end</strong> (conclusion of section)<br>
-                    3. <strong>lastly</strong> (final acknowledgment)<br>
-                    4. <strong>Finally</strong> (last section of presentation)<br>
-                    5. <strong>in the end</strong> (eventually, after time passed)
+            <h3>Preparation: Word Formation</h3>
+            <div class="question-box">
+                <h4>Complete the text with the correct form of the word in brackets:</h4>
+                <p>Pitch is the name (1)___ (give) to a black substance... It was (2)___ (original) used in road (3)___ (construct), boat-(4)___ (build) and waterproofing roofs. It is known for its (5)___ (sticky) and (6)___ (elastic). It is the world's (7)___ (thick) known fluid. An experiment has been going for 92 years without (8)___ (interrupt).</p>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>(1) given, (2) originally, (3) construction, (4) building, (5) stickiness, (6) elasticity, (7) thickest, (8) interruption</p>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 11: Session 2 Intro -->
+        <!-- Slide 9: Task 3 Multiple Choice -->
         <div class="slide">
-            <h2>Session 2: Delivery and Visuals</h2>
-            <h3>Beyond Structure - How to Present</h3>
+            <h2>Task 3: Multiple Choice</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Listen to the lecture and choose the best answer:</p>
+            
+            <div class="exercise-list">
+                <ol>
+                    <li><strong>The pitch drop experiment is...</strong>
+                        <ul style="list-style-type: none;">
+                            <li>a) the oldest experiment in history</li>
+                            <li>b) the oldest experiment still running today</li>
+                            <li>c) the longest experiment in 1927</li>
+                        </ul>
+                    </li>
+                    <li><strong>The creator wanted to...</strong>
+                        <ul style="list-style-type: none;">
+                            <li>a) have an experiment that lasted a long time</li>
+                            <li>b) show dangers of everyday materials</li>
+                            <li>c) show common substances have extraordinary properties</li>
+                        </ul>
+                    </li>
+                    <li><strong>Pitch is a substance...</strong>
+                        <ul style="list-style-type: none;">
+                            <li>a) that looks solid but is actually liquid</li>
+                            <li>b) that looks liquid but is actually solid</li>
+                            <li>c) that doesn't appear liquid or solid</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
 
-            <div class="key-point">
-                <h4>Focus Areas:</h4>
+        <!-- Slide 10: Task 4 Gap Fill -->
+        <div class="slide">
+            <h2>Task 4: Gap Fill</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Complete the sentences with 1-3 words/numbers from the lecture:</p>
+            
+            <div class="question-box">
+                <ol>
+                    <li>When pitch is at room temperature, you can break it ___________.</li>
+                    <li>Professor Parnell let pitch cool, then turned it ___________ and cut off the top.</li>
+                    <li>In total, only ___________ drops have fallen from the funnel.</li>
+                    <li>The next pitch drop is expected to fall in ___________.</li>
+                    <li>In 1988, the scientist missed seeing the pitch drop by ___________.</li>
+                    <li>It's interesting how news about a slow experiment can spread ___________.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Discussion Points</button>
+                <div class="answer-box">
+                    <p>Think about: physical properties, experimental setup, historical timeline, and ironic timing of observations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Discussion Questions -->
+        <div class="slide">
+            <h2>Discussion Questions</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Reflect on both listening activities:</p>
+            
+            <div class="question-box">
+                <h4>1. What differences did you notice between the product presentation and the academic lecture?</h4>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Discussion Points</button>
+                <div class="answer-box">
+                    <p>Consider: language formality, technical vocabulary, audience expectations, visual aids used, pace and tone</p>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>2. Which presentation phrases from Part A could also be useful in a scientific lecture like Part B?</h4>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Discussion Points</button>
+                <div class="answer-box">
+                    <p>Think about: signposting phrases, visual references, structural markers that work in both contexts</p>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>3. Do you know of any other famous long-running experiments? What makes an experiment worth continuing for decades?</h4>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Discussion Points</button>
+                <div class="answer-box">
+                    <p>Consider: scientific value, patience in science, demonstration of principles, historical continuity</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Time & Sequence -->
+        <div class="slide">
+            <h2>Signposting Time and Sequence</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Choose the most appropriate word(s):</p>
+            
+            <div class="question-box">
+                <ol>
+                    <li>The catalyst was placed <span class="highlight">at the end / in the end</span> of a tube.</li>
+                    <li><span class="highlight">At the end / In the end</span> of this section we explain why similar problems are not encountered.</li>
+                    <li>I would like to thank Professor Wizmac... And <span class="highlight">at the end / lastly</span>, my husband Franz...</li>
+                    <li>Firstly, in Section 1... Secondly... <span class="highlight">Finally / at the end</span>, in the Conclusions, we suggest future research.</li>
+                    <li>This remained confidential for 50 years, but <span class="highlight">in the end / lastly</span> pressure forced the government to reveal the truth.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. at the end (physical location)<br>
+                    2. At the end (conclusion of section)<br>
+                    3. lastly (final item in list)<br>
+                    4. Finally (sequence marker)<br>
+                    5. in the end (eventually, after time)</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Key difference:</strong> "At the end" = location or section conclusion | "In the end" = eventually, after a process
+            </div>
+        </div>
+
+        <!-- Slide 13: Activity 2 -->
+        <div class="slide">
+            <h2>Activity 2: Analysing a Presentation Script</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Read the "AI in Scientific Research" script (in your booklet) and identify:</p>
+            
+            <div class="exercise-list">
                 <ul>
-                    <li><strong>Pace:</strong> Speed and rhythm of speech</li>
-                    <li><strong>Clarity:</strong> Making complex ideas accessible</li>
-                    <li><strong>Engagement:</strong> Voice, body language, eye contact</li>
-                    <li><strong>Visuals:</strong> Describing and referring to data</li>
+                    <li>✓ The <strong>Introduction</strong></li>
+                    <li>✓ The <strong>Body</strong></li>
+                    <li>✓ The <strong>Conclusion</strong></li>
+                    <li>✓ At least <strong>four signposting phrases</strong></li>
                 </ul>
             </div>
 
-            <div class="instructor-note">
-                <strong>Session Goal:</strong> Students move from understanding presentation structure to actually DELIVERING presentations effectively.
-            </div>
-        </div>
-
-        <!-- Slide 12: Supplementary Exercise 5 -->
-        <div class="slide">
-            <h2>Supplementary Exercise 5</h2>
-            <h3>Describing Visuals and Data</h3>
-            <span class="timing">⏱️ Time: 15 minutes</span>
-
-            <h4>Three exercises on visual vocabulary</h4>
-
-            <button class="answer-toggle" onclick="toggleAnswer('supp5-answers')">Show Answers</button>
-            <div id="supp5-answers" class="answer-content">
-                <div class="key-point">
-                    <span class="answer-label">✓ Exercise 5.26 ANSWERS</span><br>
-                    1. depicted<br>
-                    2. highlights<br>
-                    3. visualize<br>
-                    4. shown/depicted<br>
-                    5. highlighted
-                </div>
-
-                <div class="key-point" style="margin-top: 15px;">
-                    <span class="answer-label">✓ Exercise 5.30 ANSWERS</span><br>
-                    1. shows<br>
-                    2. shows/highlights<br>
-                    3. shows<br>
-                    4. show<br>
-                    5. shows
-                </div>
-
-                <div class="key-point" style="margin-top: 15px;">
-                    <span class="answer-label">✓ Exercise 8.12 ANSWERS</span><br>
-                    1. summarizes<br>
-                    2. highlights/indicates<br>
-                    3. highlights/indicates<br>
-                    4. illustrated<br>
-                    5. apparent
+            <div class="question-box">
+                <h4>What signposting phrases can you find in the script?</h4>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Examples to Look For</button>
+                <div class="answer-box">
+                    <p><strong>Look for phrases like:</strong><br>
+                    • "I'm going to talk about..."<br>
+                    • "I've divided my talk into..."<br>
+                    • "Let's start with..."<br>
+                    • "As you can see..."<br>
+                    • "This brings me to..."<br>
+                    • "In conclusion..."<br>
+                    • "To summarize..."</p>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 13: Summary -->
+        <!-- Slide 14: Link Words -->
         <div class="slide">
-            <h1>Week 5 Complete!</h1>
+            <h2>Link Words for Contrasts and Comparisons</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Choose the most appropriate word(s):</p>
+            
+            <div class="question-box">
+                <ol>
+                    <li>It was found that X = 2, <span class="highlight">whereas / on the contrary</span> Kamatchi found that X = 1.</li>
+                    <li><span class="highlight">Despite the fact / Although</span> that Li found X = 2, we found X = 3.</li>
+                    <li><span class="highlight">In contrast to / On the contrary</span> earlier findings, we found x ≠ y.</li>
+                    <li>This study has not confirmed previous research. <span class="highlight">Nevertheless / despite</span>, it serves to...</li>
+                    <li>Georgiev is correct. <span class="highlight">Nevertheless / however</span>, his calculation only referred to a limited case.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. whereas (shows contrast between two findings)<br>
+                    2. Although / Despite the fact (both work)<br>
+                    3. In contrast to (comparing with previous work)<br>
+                    4. Nevertheless (despite not confirming)<br>
+                    5. Nevertheless / However (both work for contrast)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Introducing Presentations -->
+        <div class="slide">
+            <h2>Language for Introducing Your Presentation</h2>
+            
+            <div class="question-box">
+                <h4>Complete with: aims to, aim, addresses, this end, propose, undertook</h4>
+                <ol>
+                    <li>Our ___ is to provide a short, practical analysis...</li>
+                    <li>This article ___ define the difference between a hazard and a danger.</li>
+                    <li>This work ___ the problems inherent in...</li>
+                    <li>To ___ we have tried to...</li>
+                    <li>We ___ a new code for calculating...</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. aim<br>2. aims to<br>3. addresses<br>4. this end<br>5. propose</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Use these phrases to:</strong> State your purpose clearly and professionally in your introduction
+            </div>
+        </div>
+
+        <!-- Slide 16: Establishing Importance -->
+        <div class="slide">
+            <h2>Establishing Importance & Indicating Gaps</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Match phrases (1-5) with functions (A-D):</p>
+            
+            <div class="question-box">
+                <p><strong>Phrases:</strong></p>
+                <ol>
+                    <li>A neglected area in analytical chemistry is...</li>
+                    <li>Despite this interest, no one has studied...</li>
+                    <li>GISs have many applications in...</li>
+                    <li>In the next few years Nigeria is likely to have become...</li>
+                    <li>Recent developments regarding the Internet have led to...</li>
+                </ol>
+                <p><strong>Functions:</strong> A) Importance | B) Past-present history | C) Future | D) Gap in knowledge</p>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1-D (indicating gap), 2-D (indicating gap), 3-A (establishing importance), 4-C (future), 5-B (past-present)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Activity 3 TED Talk -->
+        <div class="slide">
+            <h2>Activity 3: Active Listening for Structure</h2>
+            
+            <div class="video-box">
+                <h3>🎥 TED Talk Analysis</h3>
+                <p style="font-size: 1.2em;"><strong>Title:</strong> "Why are there so many different kinds of dogs?"</p>
+                <p style="font-size: 1.1em;"><strong>Speaker:</strong> Kathleen Morrill Pirovich</p>
+                <p style="margin-top: 15px;">🔗 ted.com/talks/kathleen_morrill_why_are_there_so_many_different_kinds_of_dogs</p>
+            </div>
+
+            <div class="question-box">
+                <h4>While watching, identify:</h4>
+                <ul>
+                    <li>The <strong>Hook</strong> - What grabs attention?</li>
+                    <li>The <strong>Main Message</strong> - What's the answer?</li>
+                    <li>The <strong>Outline</strong> - Does she preview structure?</li>
+                    <li><strong>Signposting Language</strong> - Write down 2+ examples</li>
+                    <li>The <strong>Conclusion</strong> - How does she end?</li>
+                </ul>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show What to Look For</button>
+                <div class="answer-box">
+                    <p>Focus on: opening question/statement, clear thesis, transitions between ideas, summary of key points, memorable closing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Expressing Consequences -->
+        <div class="slide">
+            <h2>Expressing Consequences and Results</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Choose the most appropriate word(s):</p>
+            
+            <div class="question-box">
+                <ol>
+                    <li>We couldn't use X; we <span class="highlight">hence / thus / it follows that</span> used Y instead.</li>
+                    <li>It was <span class="highlight">consequently / as a consequence / thus</span> found necessary to use Y.</li>
+                    <li><span class="highlight">As a consequence / Thus / Therefore</span> of using Y, performance improved.</li>
+                    <li><span class="highlight">Consequently / Hence / Thus</span>, we believe X is more efficient than W.</li>
+                    <li>X = 1, <span class="highlight">hence / therefore / thus</span> X + 1 = 2.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. thus / hence<br>2. consequently<br>3. As a consequence<br>4. All three work<br>5. All three work</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Application:</strong> Use these when explaining cause-and-effect in experiments and research
+            </div>
+        </div>
+
+        <!-- Slide 19: Session 2 Overview -->
+        <div class="slide">
+            <h2>Session 2: Delivery and Visuals</h2>
+            <p style="font-size: 1.3em; margin-bottom: 30px;">Great structure is half the battle. The other half is HOW you deliver your message.</p>
+
+            <div class="structure-grid">
+                <div class="structure-box">
+                    <h3>🎯 Pace</h3>
+                    <p>• Vary your speed<br>• Pause for emphasis<br>• Don't rush<br>• Allow processing time</p>
+                </div>
+                <div class="structure-box">
+                    <h3>🔊 Clarity</h3>
+                    <p>• Enunciate clearly<br>• Use simple language<br>• Avoid jargon<br>• Define key terms</p>
+                </div>
+                <div class="structure-box">
+                    <h3>⚡ Engagement</h3>
+                    <p>• Eye contact<br>• Body language<br>• Vocal variety<br>• Energy level</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Activity 4 -->
+        <div class="slide">
+            <h2>Activity 4: Focus on Delivery</h2>
+            
+            <div class="video-box">
+                <h3>🎥 TED Talk: "Talk nerdy to me"</h3>
+                <p style="font-size: 1.2em;"><strong>Speaker:</strong> Melissa Marshall</p>
+                <p style="margin-top: 15px;">🔗 ted.com/talks/melissa_marshall_talk_nerdy_to_me</p>
+                <p style="margin-top: 20px;">About communicating complex scientific ideas to non-experts</p>
+            </div>
+
+            <div class="question-box">
+                <h4>While watching, analyze her delivery:</h4>
+                <ul>
+                    <li><strong>Pace:</strong> Fast or slow? Does she vary speed?</li>
+                    <li><strong>Clarity:</strong> How does she simplify complex ideas?</li>
+                    <li><strong>Engagement:</strong> Voice and body language techniques?</li>
+                </ul>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show What to Notice</button>
+                <div class="answer-box">
+                    <p>Observe: pauses, emphasis on key words, gestures, facial expressions, vocal tone changes, audience connection techniques</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Describing Visuals -->
+        <div class="slide">
+            <h2>Describing Visuals and Data</h2>
+            
+            <div class="signpost-grid">
+                <div class="signpost-card">
+                    <strong>depict / show / visualize</strong>
+                    <p>"The results are depicted in Table 2"</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>highlight</strong>
+                    <p>"This highlights that performance improved"</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>evidence / demonstrate</strong>
+                    <p>"The data evidences great potential"</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>As shown / illustrated in...</strong>
+                    <p>"As shown in Figure 1, the value of..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>It is apparent / clear</strong>
+                    <p>"It is apparent from the graph that..."</p>
+                </div>
+                <div class="signpost-card">
+                    <strong>Table X details / compares</strong>
+                    <p>"Table 1 details the patient progress"</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Remember:</strong> Always refer to your visuals! Guide your audience through what they're seeing.
+            </div>
+        </div>
+
+        <!-- Slide 22: Describing Visuals Exercise -->
+        <div class="slide">
+            <h2>Exercise: Describing Visuals</h2>
+            
+            <div class="question-box">
+                <h4>Choose the most appropriate word(s):</h4>
+                <ol>
+                    <li>The way women are <span class="highlight">depicted / highlighted / shown / visualized</span> in this film is degrading.</li>
+                    <li>The fact <span class="highlight">depicts / highlights / shows / visualizes</span> that nothing has changed.</li>
+                    <li>Patients were asked to <span class="highlight">depict / highlight / show / visualize</span> a desert island.</li>
+                    <li>The results are <span class="highlight">depicted / highlighted / shown</span> in Table 2.</li>
+                    <li>Changes are <span class="highlight">depicted / highlighted / shown</span> in yellow.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. depicted / shown<br>2. highlights / shows<br>3. visualize<br>4. depicted / shown<br>5. highlighted</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Activity 5 Pecha Kucha -->
+        <div class="slide">
+            <h2>Activity 5: "Pecha Kucha" Style Presentation</h2>
+            
+            <div class="activity-box">
+                <h3>⏱️ Your Turn to Present!</h3>
+                <p style="font-size: 1.2em;">Practice delivery with a focused, timed presentation</p>
+            </div>
+
+            <div class="exercise-list">
+                <h3>Instructions:</h3>
+                <ol>
+                    <li><strong>Prepare One Slide</strong> - About AI or digital privacy</li>
+                    <li><strong>Keep it Simple</strong> - Clear title + one image OR max 20 words</li>
+                    <li><strong>60-Second Talk</strong> - Explain your main point clearly</li>
+                    <li><strong>Focus on Delivery</strong> - Good pace, clear intonation, eye contact</li>
+                    <li><strong>No Scripts!</strong> - Practice until natural</li>
+                </ol>
+            </div>
+
+            <div class="tip-box">
+                <strong>Challenge:</strong> Can you convey a complete idea in just 60 seconds? This forces clarity and conciseness!
+            </div>
+        </div>
+
+        <!-- Slide 24: Advanced Signposting -->
+        <div class="slide">
+            <h2>Advanced Signposting: "According to..."</h2>
+            
+            <div class="question-box">
+                <h4>Choose: according to, depending on, following, in accordance with, in agreement with</h4>
+                <ol>
+                    <li>Breast cancer showed variation ___ the history of patients.</li>
+                    <li>Dataset characteristics were measured ___ Smith et al.</li>
+                    <li>___ the status of the couple, various solutions are possible.</li>
+                    <li>___ this method, the equations can be combined...</li>
+                    <li>We obtained molecular weights ___ the values from literature.</li>
+                </ol>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Suggested Answers</button>
+                <div class="answer-box">
+                    <p>1. according to<br>2. according to / following<br>3. Depending on<br>4. Following<br>5. in agreement with</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Final Reflection -->
+        <div class="slide">
+            <h2>Final Reflection and Self-Assessment</h2>
+            <p style="font-size: 1.2em; margin-bottom: 25px;">Before your final presentation, check you can:</p>
+            
+            <div class="exercise-list">
+                <ul>
+                    <li>✓ Clearly outline <strong>introduction, body, and conclusion</strong></li>
+                    <li>✓ Use <strong>varied signposting phrases</strong> to guide your audience</li>
+                    <li>✓ Apply <strong>pace, clarity, and engagement</strong> techniques</li>
+                    <li>✓ Effectively <strong>describe charts, graphs, and images</strong></li>
+                    <li>✓ Use <strong>academic vocabulary</strong> for presenting</li>
+                </ul>
+            </div>
+
+            <div class="activity-box">
+                <h3>📝 Your Action Plan</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">Write down THREE specific language points from this week that you will use in your final presentation.</p>
+                <p style="margin-top: 15px;"><strong>Example:</strong> "I will use 'As you can see in Figure 1...' to refer to my data visualization."</p>
+            </div>
+        </div>
+
+        <!-- Slide 26: Key Takeaways -->
+        <div class="slide">
+            <h2>🎯 Key Takeaways</h2>
+            
+            <div class="structure-grid">
+                <div class="structure-box">
+                    <h3>1. Structure is Key</h3>
+                    <p>Always have clear Introduction → Body → Conclusion</p>
+                </div>
+                <div class="structure-box">
+                    <h3>2. Guide Your Audience</h3>
+                    <p>Use signposting language throughout</p>
+                </div>
+                <div class="structure-box">
+                    <h3>3. Practice Delivery</h3>
+                    <p>Pace, clarity, engagement = content importance</p>
+                </div>
+            </div>
+
             <div style="text-align: center; margin-top: 50px;">
-                <p style="font-size: 1.5em; color: #764ba2;">Your students are now ready to deliver confident, well-structured presentations.</p>
+                <p style="font-size: 1.5em; color: #667eea; font-weight: bold;">
+                    "Know your audience and structure your message<br>to meet their needs."
+                </p>
+            </div>
 
-                <div class="activity-box" style="margin-top: 50px;">
-                    <h3>Remember to:</h3>
-                    <ul style="text-align: left;">
-                        <li>✅ Provide positive, constructive feedback</li>
-                        <li>✅ Model good presentation skills yourself</li>
-                        <li>✅ Create a supportive environment for practice</li>
-                        <li>✅ Celebrate progress and effort</li>
-                    </ul>
+            <div class="tip-box" style="margin-top: 30px;">
+                <strong>Remember:</strong> Every great presenter started as a beginner. The key is practice! 🚀
+            </div>
+        </div>
+
+        <!-- Slide 27: Resources -->
+        <div class="slide">
+            <h2>📚 Resources Summary</h2>
+            
+            <div class="exercise-list">
+                <h3>🎧 Audio Resources:</h3>
+                <p style="margin-bottom: 10px;"><strong>Place these audio files in the same folder as this presentation:</strong></p>
+                <ul>
+                    <li>LE_listening_B2_A_design_presentation.mp3</li>
+                    <li>LE_listening_B2_A_lecture_about_an_experiment.mp3</li>
+                </ul>
+                <div class="tip-box" style="margin-top: 15px;">
+                    <strong>Note:</strong> The audio players will automatically find these files if they're in the same directory as this HTML file.
                 </div>
 
-                <p style="margin-top: 50px; font-size: 1.3em;"><strong>Good luck with your teaching!</strong></p>
+                <h3 style="margin-top: 30px;">🎥 TED Talks:</h3>
+                <ul>
+                    <li>"Why are there so many different kinds of dogs?" - Kathleen Morrill Pirovich</li>
+                    <li>"Talk nerdy to me" - Melissa Marshall</li>
+                </ul>
 
-                <div class="instructor-note" style="margin-top: 30px;">
-                    <strong>📄 Complete Answer Sheet:</strong> All answers with explanations are available in <code>Answer_Sheet.md</code>
-                </div>
+                <h3 style="margin-top: 30px;">✏️ Practice Activities:</h3>
+                <ul>
+                    <li>Complete all supplementary exercises in your booklet</li>
+                    <li>Prepare your Pecha Kucha presentation (1 slide, 60 seconds)</li>
+                    <li>Practice with a partner and give feedback</li>
+                    <li>Write your personal action plan</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 2em; font-weight: bold; color: #667eea;">Good luck with your final oral exam! 🌟</p>
             </div>
         </div>
     </div>
 
-    <!-- Navigation Controls -->
-    <div class="navigation">
-        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
-        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    <div class="controls">
+        <button class="control-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="control-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
     </div>
 
     <script>
@@ -744,52 +1144,36 @@
         document.getElementById('totalSlides').textContent = totalSlides;
 
         function showSlide(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-
-            if (n >= totalSlides) {
-                currentSlide = totalSlides - 1;
-            } else if (n < 0) {
-                currentSlide = 0;
-            } else {
-                currentSlide = n;
-            }
-
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
             slides[currentSlide].classList.add('active');
+            
             document.getElementById('currentSlide').textContent = currentSlide + 1;
-
-            // Update button states
+            
             document.getElementById('prevBtn').disabled = currentSlide === 0;
             document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
-
-            // Scroll to top of slide
-            document.querySelector('.slide-container').scrollTop = 0;
         }
 
         function changeSlide(direction) {
             showSlide(currentSlide + direction);
         }
 
-        // Toggle answer visibility
-        function toggleAnswer(id) {
-            const content = document.getElementById(id);
-            const button = event.target;
-
-            if (content.classList.contains('show')) {
-                content.classList.remove('show');
-                button.classList.remove('revealed');
-                button.textContent = 'Show Answers';
+        function toggleAnswer(button) {
+            const answerBox = button.nextElementSibling;
+            if (answerBox.classList.contains('show')) {
+                answerBox.classList.remove('show');
+                button.textContent = button.textContent.replace('Hide', 'Show');
             } else {
-                content.classList.add('show');
-                button.classList.add('revealed');
-                button.textContent = 'Hide Answers';
+                answerBox.classList.add('show');
+                button.textContent = button.textContent.replace('Show', 'Hide');
             }
         }
 
         // Keyboard navigation
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'ArrowLeft') {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
                 changeSlide(-1);
-            } else if (e.key === 'ArrowRight') {
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
                 changeSlide(1);
             }
         });
